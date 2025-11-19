@@ -1,0 +1,19 @@
+{
+  "name": "desktop-client",
+  "version": "1.0.0",
+  "description": "Desktop client for mini Google Drive",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "jest"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "chokidar": "^4.0.3",
+    "electron": "^39.2.2",
+    "form-data": "^4.0.5"
+  }
+}

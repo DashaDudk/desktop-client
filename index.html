@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Google Drive - Desktop</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <h1>📁 Mini Google Drive</h1>
+        <div class="user-info">
+            <span id="username"></span>
+            <button id="logoutBtn" class="btn btn-secondary">Вийти</button>
+        </div>
+    </div>
+
+    <div class="sync-panel">
+        <button id="selectSyncFolderBtn" class="btn btn-primary">📂 Вибрати папку</button>
+        <span id="syncFolderPath"></span>
+        <button id="startSyncBtn" class="btn btn-success" disabled>▶️ Почати</button>
+        <button id="stopSyncBtn" class="btn btn-danger" disabled>⏸️ Зупинити</button>
+        <button id="syncFromServerBtn" class="btn btn-info" disabled>⬇️ Завантажити все</button>
+        <div id="syncStatus"></div>
+    </div>
+
+    <div class="container">
+        <div class="controls">
+            <div class="upload-section">
+                <button id="uploadBtn" class="btn btn-primary">⬆️ Завантажити файл</button>
+                <div id="dropZone" class="drop-zone">
+                    <p>📎 Перетягніть файли сюди</p>
+                </div>
+            </div>
+
+            <div class="filter-section">
+                <label>
+                    <input type="checkbox" id="showAllColumns" checked> Показати все
+                </label>
+                
+                <label>Фільтр:</label>
+                <select id="fileTypeFilter">
+                    <option value="all">Всі файли</option>
+                    <option value=".c">Тільки .c</option>
+                    <option value=".jpg">Тільки .jpg</option>
+                </select>
+
+                <label>Сортування:</label>
+                <select id="sortOrder">
+                    <option value="desc">Спадання (нові)</option>
+                    <option value="asc">Зростання (старі)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="files-container">
+            <table id="filesTable">
+                <thead>
+                    <tr>
+                        <th>Ім'я файлу</th>
+                        <th class="optional-column">Дата створення</th>
+                        <th class="optional-column">Дата зміни</th>
+                        <th class="optional-column">Завантажив</th>
+                        <th class="optional-column">Редагував</th>
+                        <th>Дії</th>
+                    </tr>
+                </thead>
+                <tbody id="filesList">
+                </tbody>
+            </table>
+        </div>
+
+        <div id="fileModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2 id="modalFileName"></h2>
+                <div id="fileContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

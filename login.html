@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    body { font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; }
+    .box { width: 300px; padding: 20px; border: 1px solid #ccc; border-radius: 10px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; }
+    button { width: 100%; padding: 10px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Авторизація</h2>
+
+    <input id="username" placeholder="Логін">
+    <input id="password" type="password" placeholder="Пароль">
+
+    <button onclick="login()">Увійти</button>
+    <button onclick="register()">Зареєструватися</button>
+
+    <p id="msg"></p>
+  </div>
+
+  <script>
+    async function login() {
+      const username = username.value;
+      const password = password.value;
+
+      const res = await window.electron.login(username, password);
+      msg.textContent = res.message;
+
+      if (res.status === "success") {
+        location.href = "drive.html";
+      }
+    }
+
+    async function register() {
+      const username = username.value;
+      const password = password.value;
+
+      const res = await window.electron.register(username, password);
+      msg.textContent = res.message;
+    }
+  </script>
+</body>
+</html>
